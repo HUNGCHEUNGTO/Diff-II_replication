@@ -16,6 +16,16 @@ Make sure your current directory is Diff-II_replication.
 
 pip install -e . -i https://pypi.tuna.tsinghua.edu.cn/simple
 
+**Performance of 5-shot**
+
+| ResNet 5 shot | Aircraft | Cub | Car | Pet |
+| :--- | :--- | :--- | :--- | :--- |
+| Original | 36.06 (lr=0.1) | 51.17 (lr=0.1) | 40.1 (lr=0.1) | 86.35 (lr=0.01) |
+| CutMix | 24.46 (lr=0.1) | 44.16 (lr=0.01) | 28.22 (lr=0.1) | 82.82 (pet, lr=0.01) |
+| Mixup | 32.52 (lr=0.1, p=1) | 45.69 (lr=0.01, p=1) | 34.11 (lr=0.1, p=1) | 80.43 (lr=0.1, p=1) |
+| Diff-II | 39.54 (lr=0.1) | 60.70 (lr=0.1) | 64.12 (lr=0.1) | 89.98 (lr=0.01) |
+
+
 # Inversion Circle Interpolation: Diffusion-based Image Augmentation for Data-scarce Classification (CVPR 2025)
 
 **Diff-II is a novel and effective generative data augmentation method.**
