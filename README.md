@@ -25,6 +25,15 @@ pip install -e . -i https://pypi.tuna.tsinghua.edu.cn/simple
 | Mixup | 32.52 (lr=0.1, p=1) | 45.69 (lr=0.01, p=1) | 34.11 (lr=0.1, p=1) | 80.43 (lr=0.1, p=1) |
 | Diff-II | 39.54 (lr=0.1) | 60.70 (lr=0.1) | 64.12 (lr=0.1) | 89.98 (lr=0.01) |
 
+**5 shot Performance of ViT-B 16**
+
+| Vit-b 5 shot | Aircraft | Cub | Car | Pet |
+| :--- | :--- | :--- | :--- | :--- |
+| Original | 33.09 (lr=10⁻³) | 73.27 (lr=0.1) | 59.72 (lr=10⁻³) | 91.35 (lr=10⁻³) |
+| CutMix | 31.11 (lr=10⁻³, p=1) | 61.59 (lr=10⁻³) | 46.24 (lr=10⁻³) | 88.73 (lr=10⁻³) |
+| Mixup | 35.37 (lr=10⁻³, p=1) | 73.44 (lr=10⁻³, p=1) | 58.12 (lr=10⁻³, p=1) | 90.14 (lr=10⁻³, p=1) |
+| Diff-II | 40.44 (lr=10⁻³) | 78.55 (lr=0.1) | 76.83 (lr=10⁻³) | 94.22 (lr=10⁻³) |
+
 
 # Inversion Circle Interpolation: Diffusion-based Image Augmentation for Data-scarce Classification (CVPR 2025)
 
