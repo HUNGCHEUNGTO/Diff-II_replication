@@ -165,3 +165,59 @@ CUDA_VISIBLE_DEVICES=0 torchrun --nproc_per_node=$N_WORKERS train_classifier.py 
     --num_class=$CLASS_NUMBER \
     --use_mixup \
     --mixup_probability=1.0 \
+
+## DINOv2 Deduplication (5shot)
+### 1. Dry-run similarity diagnostics & threshold sweep (no files written)
+python deduplicate.py \
+    --datasets=$DATASET \
+    --shot='5shot' \
+    --syn_dir="syn/${DATASET}/5shot/ours_0.3_5.0" \
+    --dry_run
+
+### 2. Deduplicate synthetic images with DINOv2
+python deduplicate.py \
+    --datasets=$DATASET \
+    --shot='5shot' \
+    --syn_dir="syn/${DATASET}/5shot/ours_0.3_5.0" \
+    --out_dir="syn/${DATASET}/5shot/ours_0.3_5.0_dedup_0.88" \
+    --tau_real=0.90 \
+    --tau_syn=0.88 \
+    --min_keep=5 \
+    --stats_file="dedup_stats/${DATASET}_5shot_dedup_0.88.json"
+
+### 3. (Optional) Random-matched pool-size control
+python deduplicate.py \
+    --datasets=$DATASET \
+    --shot='5shot' \
+    --syn_dir="syn/${DATASET}/5shot/ours_0.3_5.0" \
+    --out_dir="syn/${DATASET}/5shot/ours_0.3_5.0_randmatch_0.88" \
+    --random_match_stats="dedup_stats/${DATASET}_5shot_dedup_0.88.json"
+
+### 4. Train classifier on deduplicated synthetic images (resnet50 / vit-b/16)
+CUDA_VISIBLE_DEVICES=0 torchrun --nproc_per_node=$N_WORKERS train_classifier.py \
+    --pretrained \
+    --arch="resnet50" \
+    --epochs=128 \
+    --batch_size=256 \
+    --lr=0.1 \
+    --size=224 \
+    --seed=2020 \
+    --syn_p=0.5 \
+    --resize=256 \
+    --syn_dir="syn/${DATASET}/5shot/ours_0.3_5.0_dedup_0.88" \
+    --datasets=$DATASET \
+    --num_class=$CLASS_NUMBER \
+
+CUDA_VISIBLE_DEVICES=0 torchrun --nproc_per_node=$N_WORKERS train_classifier.py \
+    --pretrained \
+    --arch="vit_b_16" \
+    --epochs=100 \
+    --batch_size=32 \
+    --lr=1e-3 \
+    --size=384 \
+    --seed=2020 \
+    --syn_p=0.5 \
+    --resize=440 \
+    --syn_dir="syn/${DATASET}/5shot/ours_0.3_5.0_dedup_0.88" \
+    --datasets=$DATASET \
+    --num_class=$CLASS_NUMBER \
